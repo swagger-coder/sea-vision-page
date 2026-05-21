@@ -584,4 +584,45 @@ footer a { color: #60a5fa; text-decoration: none; }
   .findings-grid { grid-template-columns: 1fr; }
   .cases-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
+
+  /* Hero */
+  #hero { padding: 48px 0 40px; }
+  #hero h1 { font-size: 1.5rem; }
+  .authors { font-size: 0.85rem; line-height: 1.8; }
+  .affiliation { font-size: 0.78rem; }
+  .hero-links { gap: 8px; }
+  .btn { padding: 8px 14px; font-size: 0.82rem; }
+
+  /* Section padding */
+  section { padding: 48px 0; }
+
+  /* Stats */
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-number { font-size: 2rem; }
+
+  /* Tab bar */
+  .tab-bar { width: 100%; justify-content: center; }
+  .tab-btn { padding: 7px 12px; font-size: 0.82rem; }
+
+  /* Cases filter — wrap nicely */
+  .cases-filter { gap: 6px; }
+  .cases-filter-btn { padding: 5px 10px; font-size: 0.76rem; }
+
+  /* Cases gallery — 1 column on very small, 2 on medium mobile */
+  .cases-gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  /* Heatmap font */
+  .heatmap-table { font-size: 0.72rem; }
+  .heatmap-table th, .heatmap-table td { padding: 5px 6px; }
+
+  /* Chart cards */
+  .chart-card { padding: 16px; }
+
+  /* BibTeX */
+  .bibtex-box { font-size: 0.72rem; padding: 16px; }
+}
+
+@media (max-width: 400px) {
+  .cases-gallery { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
 }
