@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEA-Vision: A Multilingual Benchmark for Comprehensive Document and Scene Text Understanding in Southeast Asia</title>
+  <meta name="description" content="SEA-Vision — a CVPR 2026 benchmark for multilingual document parsing and text-centric VQA across 11 Southeast Asian languages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">SEA-Vision</a>
+    <ul class="nav-links">
+      <li><a href="#dataset">Dataset</a></li>
+      <li><a href="#docbench">DocBench</a></li>
+      <li><a href="#vqa">TEC-VQA</a></li>
+      <li><a href="#findings">Findings</a></li>
+      <li><a href="#cases-docbench">Cases</a></li>
+      <li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="container">
+    <div class="venue-badge">CVPR 2026</div>
+    <h1>SEA-Vision</h1>
+    <p style="font-size:1.1rem;font-weight:600;color:#475569;margin-bottom:20px;max-width:780px;margin-left:auto;margin-right:auto;">
+      A Multilingual Benchmark for Comprehensive Document and Scene Text Understanding in Southeast Asia
+    </p>
+    <p class="authors">
+      Pengfei Yue<sup>*1</sup> &nbsp;·&nbsp;
+      Xingran Zhao<sup>*2</sup> &nbsp;·&nbsp;
+      Juntao Chen<sup>*3</sup> &nbsp;·&nbsp;
+      Peng Hou<sup>2</sup> &nbsp;·&nbsp;
+      Wang Longchao<sup>2</sup> &nbsp;·&nbsp;
+      Jianghang Lin<sup>1</sup> &nbsp;·&nbsp;
+      Shengchuan Zhang<sup>†1</sup> &nbsp;·&nbsp;
+      Anxiang Zeng<sup>2</sup> &nbsp;·&nbsp;
+      Liujuan Cao<sup>1</sup>
+    </p>
+    <p class="affiliation">
+      <sup>1</sup>Xiamen University, China &nbsp;&nbsp;
+      <sup>2</sup>Shopee, China &nbsp;&nbsp;
+      <sup>3</sup>Tongji University, China
+      <br><span style="font-size:0.78rem;color:#94a3b8;margin-top:4px;display:inline-block;">\* Equal contribution &nbsp;·&nbsp; † Corresponding author</span>
+    </p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="https://arxiv.org/abs/2603.15409" target="_blank">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Paper
+      </a>
+      <a class="btn btn-outline" href="https://github.com/Shopee-MUG/SEA-Vision" target="_blank">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        Code
+      </a>
+      <a class="btn btn-outline" href="https://huggingface.co/datasets/xingranzhao/SEA-Vision" target="_blank">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Dataset
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract + Overview -->
+<section id="abstract">
+  <div class="container">
+    <p class="abstract-text">
+      We introduce <strong>SEA-Vision</strong>, a benchmark that jointly evaluates <em>Document Parsing</em> and <em>Text-Centric VQA</em> across <strong>11 Southeast Asian languages</strong>. Models that perform well on English and Chinese degrade substantially on low-resource SEA scripts — SEA-Vision quantifies this gap.
+    </p>
+    <img src="static/images/overview.png" alt="SEA-Vision benchmark overview" class="overview-img" />
+  </div>
+</section>
+
+<!-- Dataset at a Glance -->
+<section id="dataset">
+  <div class="container">
+    <h2 class="section-title">Dataset at a Glance</h2>
+    <p class="section-sub">Two sub-benchmarks, one unified evaluation framework</p>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-card--blue">
+        <div class="stat-number" data-target="11">0</div>
+        <div class="stat-label">Languages</div>
+      </div>
+      <div class="stat-card stat-card--indigo">
+        <div class="stat-number" data-target="15234">0</div>
+        <div class="stat-label">Document Pages</div>
+      </div>
+      <div class="stat-card stat-card--violet">
+        <div class="stat-number" data-target="7496">0</div>
+        <div class="stat-label">VQA Pairs</div>
+      </div>
+      <div class="stat-card stat-card--sky">
+        <div class="stat-number" data-target="243643">0</div>
+        <div class="stat-label">Block Annotations</div>
+      </div>
+      <div class="stat-card stat-card--blue">
+        <div class="stat-number" data-target="9">0</div>
+        <div class="stat-label">Document Types</div>
+      </div>
+      <div class="stat-card stat-card--violet">
+        <div class="stat-number" data-target="5">0</div>
+        <div class="stat-label">Reasoning Skills</div>
+      </div>
+    </div>
+
+    <div class="lang-coverage">
+      <div class="lang-group">
+        <div class="lang-group-header lang-group-header--blue">
+          <span class="lang-group-dot"></span>
+          High-resource Languages
+        </div>
+        <div class="lang-rows">
+          <div class="lang-row"><span class="lang-code">EN</span><span class="lang-name">English</span><span class="lang-sample">Hello</span></div>
+          <div class="lang-row"><span class="lang-code">ZH</span><span class="lang-name">Chinese</span><span class="lang-sample">你好</span></div>
+          <div class="lang-row"><span class="lang-code">ID</span><span class="lang-name">Indonesian</span><span class="lang-sample">Halo</span></div>
+          <div class="lang-row"><span class="lang-code">MS</span><span class="lang-name">Malay</span><span class="lang-sample">Helo</span></div>
+          <div class="lang-row"><span class="lang-code">VI</span><span class="lang-name">Vietnamese</span><span class="lang-sample">Xin chào</span></div>
+          <div class="lang-row"><span class="lang-code">PT</span><span class="lang-name">Portuguese</span><span class="lang-sample">Olá</span></div>
+          <div class="lang-row"><span class="lang-code">FIL</span><span class="lang-name">Filipino</span><span class="lang-sample">Kamusta</span></div>
+        </div>
+      </div>
+      <div class="lang-divider">
+        <div class="lang-divider-line"></div>
+        <span class="lang-divider-label">Script Complexity</span>
+        <div class="lang-divider-line"></div>
+      </div>
+      <div class="lang-group">
+        <div class="lang-group-header lang-group-header--violet">
+          <span class="lang-group-dot lang-group-dot--violet"></span>
+          Low-resource / Complex Scripts
+        </div>
+        <div class="lang-rows">
+          <div class="lang-row lang-row--low"><span class="lang-code lang-code--violet">TH</span><span class="lang-name">Thai</span><span class="lang-sample">สวัสดี</span></div>
+          <div class="lang-row lang-row--low"><span class="lang-code lang-code--violet">KM</span><span class="lang-name">Khmer</span><span class="lang-sample">សួស្តី</span></div>
+          <div class="lang-row lang-row--low"><span class="lang-code lang-code--violet">LO</span><span class="lang-name">Lao</span><span class="lang-sample">ສະບາຍດີ</span></div>
+          <div class="lang-row lang-row--low"><span class="lang-code lang-code--violet">MY</span><span class="lang-name">Burmese</span><span class="lang-sample">မင်္ဂလာပါ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEA-DocBench Results -->
+<section id="docbench">
+  <div class="container">
+    <h2 class="section-title">SEA-DocBench Results</h2>
+    <p class="section-sub">Normalized Edit Distance (NED↓) — lower is better. Color: <span style="color:#22c55e;font-weight:700;">green</span> = good, <span style="color:#ef4444;font-weight:700;">red</span> = poor.</p>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-group="docbench" data-tab="lang">By Language</button>
+      <button class="tab-btn" data-group="docbench" data-tab="page">By Page Type</button>
+    </div>
+
+    <div class="tab-panel active" data-group="docbench" data-tab="lang">
+      <div class="heatmap-wrap">
+        <table class="heatmap-table" id="heatmapLang"></table>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-group="docbench" data-tab="page">
+      <div class="chart-grid" style="grid-template-columns:1fr;">
+        <div class="chart-card" style="max-width:700px;margin:0 auto;">
+          <h3 style="text-align:center;">Average NED by Document Type (across all models)</h3>
+          <div class="chart-wrap" style="height:300px;">
+            <canvas id="docBenchPageBar"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEC-VQA Results -->
+<section id="vqa">
+  <div class="container">
+    <h2 class="section-title">TEC-VQA Results</h2>
+    <p class="section-sub">Accuracy (%) — higher is better. Closed-source in <span style="color:#7c3aed;font-weight:700;">purple</span>, open-source in <span style="color:#2563eb;font-weight:700;">blue</span>.</p>
+
+    <div class="chart-grid" style="margin-bottom:40px;align-items:stretch;">
+      <div class="chart-card" style="display:flex;flex-direction:column;">
+        <h3 style="text-align:center;">Model Ranking by Average Accuracy</h3>
+        <div class="chart-wrap" style="flex:1;min-height:0;height:480px;">
+          <canvas id="vqaBarChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card" style="display:flex;flex-direction:column;">
+        <h3 style="text-align:center;">Per-Language Coverage (top 4 models)</h3>
+        <div class="chart-wrap" style="flex:1;min-height:0;">
+          <canvas id="vqaRadarChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;text-align:center;color:#64748b;">Full Accuracy Heatmap by Language</h3>
+    <div class="heatmap-wrap">
+      <table class="heatmap-table" id="heatmapAcc"></table>
+    </div>
+  </div>
+</section>
+
+<!-- Key Findings -->
+<section id="findings">
+  <div class="container">
+    <h2 class="section-title">Key Findings</h2>
+    <p class="section-sub">What the benchmark reveals about current MLLMs</p>
+
+    <div class="findings-groups">
+      <!-- Group A: DocBench -->
+      <div class="findings-group">
+        <div class="findings-group-header findings-group-header--blue">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Document Parsing — SEA-DocBench
+        </div>
+        <div class="findings-rows">
+          <div class="finding-row">
+            <div class="finding-row-text">
+              <div class="finding-row-title">Gemini 2.5 Pro leads overall</div>
+              <div class="finding-row-desc">Best on low-resource scripts: KM 0.278, LO 0.195, MY 0.214 — strongest multilingual generalization</div>
+            </div>
+            <span class="finding-pill finding-pill--green">NED 0.159</span>
+          </div>
+          <div class="finding-row">
+            <div class="finding-row-text">
+              <div class="finding-row-title">Specialized pipelines win on high-resource languages</div>
+              <div class="finding-row-desc">PaddleOCR-VL leads on EN (0.108) and ZH (0.131) — tailored modules still outperform MLLMs when data is abundant</div>
+            </div>
+            <span class="finding-pill finding-pill--blue">Pipeline</span>
+          </div>
+          <div class="finding-row">
+            <div class="finding-row-text">
+              <div class="finding-row-title">Layout complexity drives difficulty</div>
+              <div class="finding-row-desc">Expert models (dots.ocr) excel on structured layouts; General models (Gemini) dominate complex Magazines &amp; Newspapers</div>
+            </div>
+            <span class="finding-pill finding-pill--orange">Exam 0.313</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group B: TEC-VQA -->
+      <div class="findings-group">
+        <div class="findings-group-header findings-group-header--violet">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Text-Centric VQA — TEC-VQA
+        </div>
+        <div class="findings-rows">
+          <div class="finding-row">
+            <div class="finding-row-text">
+              <div class="finding-row-title">Task remains far from solved</div>
+              <div class="finding-row-desc">Overall average accuracy across all models and languages — substantial room for improvement</div>
+            </div>
+            <span class="finding-pill finding-pill--red">Avg 32.36%</span>
+          </div>
+          <div class="finding-row">
+            <div class="finding-row-text">
+              <div class="finding-row-title">Qwen3-VL-32B best overall</div>
+              <div class="finding-row-desc">EN reaches 71.69% and ZH 64.40%, but LO drops to 22.64%, KM to 15.69%, MY to 11.73%</div>
+            </div>
+            <span class="finding-pill finding-pill--green">40.14%</span>
+          </div>
+          <div class="finding-row">
+            <div class="finding-row-text">
+              <div class="finding-row-title">5–7× accuracy gap: high vs. low-resource</div>
+              <div class="finding-row-desc">EN/ZH avg ~62%/49% vs. LO/KM/MY avg 13%/11%/8% — low-resource scripts remain a critical bottleneck</div>
+            </div>
+            <span class="finding-pill finding-pill--red">5–7×</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Case Studies -->
+<!-- SEA-DocBench Case Studies -->
+<section id="cases-docbench" style="padding-bottom: 36px; background: var(--bg-alt);">
+  <div class="container">
+    <h2 class="section-title">Case Studies: SEA-DocBench</h2>
+    <p class="section-sub">GT-annotated document parsing examples — 11 languages × 9 page types.</p>
+
+    <div class="cases-filter" id="docbenchFilter">
+      <button class="cases-filter-btn active" data-lang="EN">🇬🇧 EN</button>
+      <button class="cases-filter-btn" data-lang="ZH">🇨🇳 ZH</button>
+      <button class="cases-filter-btn" data-lang="ID">🇮🇩 ID</button>
+      <button class="cases-filter-btn" data-lang="PT">🇧🇷 PT</button>
+      <button class="cases-filter-btn" data-lang="MS">🇲🇾 MS</button>
+      <button class="cases-filter-btn" data-lang="VI">🇻🇳 VI</button>
+      <button class="cases-filter-btn" data-lang="TH">🇹🇭 TH</button>
+      <button class="cases-filter-btn" data-lang="FIL">🇵🇭 FIL</button>
+      <button class="cases-filter-btn" data-lang="LO">🇱🇦 LO</button>
+      <button class="cases-filter-btn" data-lang="KM">🇰🇭 KM</button>
+      <button class="cases-filter-btn" data-lang="MY">🇲🇲 MY</button>
+    </div>
+
+    <div class="cases-gallery" id="docbenchGallery">
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/en_book.jpg" alt="EN Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/en_note.jpg" alt="EN Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/en_colorful_textbook.jpg" alt="EN Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/en_academic_literature.jpg" alt="EN Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/en_research_report.jpg" alt="EN Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/en_ppt2pdf.jpg" alt="EN Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/en_exam_paper.jpg" alt="EN Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/en_magazine.jpg" alt="EN Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/en_newspaper.jpg" alt="EN Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/zh_book.jpg" alt="ZH Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/zh_note.jpg" alt="ZH Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/zh_colorful_textbook.jpg" alt="ZH Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/zh_academic_literature.jpg" alt="ZH Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/zh_research_report.jpg" alt="ZH Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/zh_ppt2pdf.jpg" alt="ZH Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/zh_exam_paper.jpg" alt="ZH Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/zh_magazine.jpg" alt="ZH Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/zh_newspaper.jpg" alt="ZH Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/id_book.jpg" alt="ID Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/id_note.jpg" alt="ID Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/id_colorful_textbook.jpg" alt="ID Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/id_academic_literature.jpg" alt="ID Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/id_research_report.jpg" alt="ID Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/id_ppt2pdf.jpg" alt="ID Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/id_exam_paper.jpg" alt="ID Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/id_magazine.jpg" alt="ID Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/id_newspaper.jpg" alt="ID Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/pt_book.jpg" alt="PT Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇧🇷 PT</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/pt_note.jpg" alt="PT Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇧🇷 PT</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/pt_colorful_textbook.jpg" alt="PT Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇧🇷 PT</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/pt_academic_literature.jpg" alt="PT Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇧🇷 PT</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/pt_research_report.jpg" alt="PT Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇧🇷 PT</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/pt_ppt2pdf.jpg" alt="PT Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇧🇷 PT</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/pt_exam_paper.jpg" alt="PT Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇧🇷 PT</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/pt_magazine.jpg" alt="PT Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇧🇷 PT</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/pt_newspaper.jpg" alt="PT Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇧🇷 PT</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/ms_book.jpg" alt="MS Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/ms_note.jpg" alt="MS Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/ms_colorful_textbook.jpg" alt="MS Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/ms_academic_literature.jpg" alt="MS Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/ms_research_report.jpg" alt="MS Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/ms_ppt2pdf.jpg" alt="MS Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/ms_exam_paper.jpg" alt="MS Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/ms_magazine.jpg" alt="MS Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/ms_newspaper.jpg" alt="MS Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/vi_book.jpg" alt="VI Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/vi_note.jpg" alt="VI Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/vi_colorful_textbook.jpg" alt="VI Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/vi_academic_literature.jpg" alt="VI Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/vi_research_report.jpg" alt="VI Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/vi_ppt2pdf.jpg" alt="VI Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/vi_exam_paper.jpg" alt="VI Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/vi_magazine.jpg" alt="VI Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/vi_newspaper.jpg" alt="VI Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/th_book.jpg" alt="TH Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/th_note.jpg" alt="TH Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/th_colorful_textbook.jpg" alt="TH Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/th_academic_literature.jpg" alt="TH Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/th_research_report.jpg" alt="TH Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/th_ppt2pdf.jpg" alt="TH Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/th_exam_paper.jpg" alt="TH Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/th_magazine.jpg" alt="TH Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/th_newspaper.jpg" alt="TH Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/fil_book.jpg" alt="FIL Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/fil_note.jpg" alt="FIL Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/fil_colorful_textbook.jpg" alt="FIL Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/fil_academic_literature.jpg" alt="FIL Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/fil_research_report.jpg" alt="FIL Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/fil_ppt2pdf.jpg" alt="FIL Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/fil_exam_paper.jpg" alt="FIL Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/fil_magazine.jpg" alt="FIL Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/fil_newspaper.jpg" alt="FIL Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/lo_book.jpg" alt="LO Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/lo_note.jpg" alt="LO Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/lo_colorful_textbook.jpg" alt="LO Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/lo_academic_literature.jpg" alt="LO Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/lo_research_report.jpg" alt="LO Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/lo_ppt2pdf.jpg" alt="LO Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/lo_exam_paper.jpg" alt="LO Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/lo_magazine.jpg" alt="LO Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/lo_newspaper.jpg" alt="LO Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/km_book.jpg" alt="KM Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/km_note.jpg" alt="KM Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/km_colorful_textbook.jpg" alt="KM Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/km_academic_literature.jpg" alt="KM Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/km_research_report.jpg" alt="KM Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/km_ppt2pdf.jpg" alt="KM Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/km_exam_paper.jpg" alt="KM Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/km_magazine.jpg" alt="KM Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/km_newspaper.jpg" alt="KM Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/my_book.jpg" alt="MY Book" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Book</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Book</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/my_note.jpg" alt="MY Note" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Note</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Note</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/my_colorful_textbook.jpg" alt="MY Textbook" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Textbook</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Textbook</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/my_academic_literature.jpg" alt="MY Academic" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Academic</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Academic</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/my_research_report.jpg" alt="MY Report" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Report</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Report</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/my_ppt2pdf.jpg" alt="MY Slide" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Slide</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Slide</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/my_exam_paper.jpg" alt="MY Exam" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Exam</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Exam</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/my_magazine.jpg" alt="MY Magazine" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Magazine</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Magazine</div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap" style="aspect-ratio:auto;">
+          <img src="static/images/docbench/cases/my_newspaper.jpg" alt="MY Newspaper" loading="lazy" style="height:220px;object-fit:cover;object-position:top;" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag" style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);">Newspaper</span>
+        </div>
+        <div class="case-meta" style="padding:10px 14px;">
+          <div class="case-domain" style="font-size:0.75rem;">📄 Newspaper</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px;font-size:0.76rem;align-items:center;">
+      <span style="color:#64748b;font-weight:600;">GT annotation colors:</span>
+      <span style="background:#3B82F618;border:1.5px solid #3B82F6;padding:2px 10px;border-radius:999px;color:#3B82F6;font-weight:600;">Text Block</span>
+      <span style="background:#8B5CF618;border:1.5px solid #8B5CF6;padding:2px 10px;border-radius:999px;color:#8B5CF6;font-weight:600;">Title</span>
+      <span style="background:#10B98118;border:1.5px solid #10B981;padding:2px 10px;border-radius:999px;color:#10B981;font-weight:600;">Figure</span>
+      <span style="background:#6EE7B718;border:1.5px solid #6EE7B7;padding:2px 10px;border-radius:999px;color:#059669;font-weight:600;">Figure Caption</span>
+      <span style="background:#F59E0B18;border:1.5px solid #F59E0B;padding:2px 10px;border-radius:999px;color:#F59E0B;font-weight:600;">Table</span>
+      <span style="background:#FCD34D18;border:1.5px solid #FCD34D;padding:2px 10px;border-radius:999px;color:#B45309;font-weight:600;">Table Caption</span>
+      <span style="background:#EF444418;border:1.5px solid #EF4444;padding:2px 10px;border-radius:999px;color:#EF4444;font-weight:600;">Equation</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEC-VQA Case Studies -->
+<section id="cases-vqa" style="background: var(--bg);">
+  <div class="container">
+    <h2 class="section-title">Case Studies: TEC-VQA</h2>
+    <p class="section-sub">Real QA examples from TEC-VQA across all 11 languages and 5 reasoning types. Questions and answers are in the target language, drawn from real-world text-rich images.</p>
+
+    <div class="cases-filter" id="casesFilter">
+      <button class="cases-filter-btn active" data-lang="EN">🇬🇧 EN</button>
+      <button class="cases-filter-btn" data-lang="ZH">🇨🇳 ZH</button>
+      <button class="cases-filter-btn" data-lang="ID">🇮🇩 ID</button>
+      <button class="cases-filter-btn" data-lang="PT">🇵🇹 PT</button>
+      <button class="cases-filter-btn" data-lang="MS">🇲🇾 MS</button>
+      <button class="cases-filter-btn" data-lang="VI">🇻🇳 VI</button>
+      <button class="cases-filter-btn" data-lang="TH">🇹🇭 TH</button>
+      <button class="cases-filter-btn" data-lang="FIL">🇵🇭 FIL</button>
+      <button class="cases-filter-btn" data-lang="LO">🇱🇦 LO</button>
+      <button class="cases-filter-btn" data-lang="KM">🇰🇭 KM</button>
+      <button class="cases-filter-btn" data-lang="MY">🇲🇲 MY</button>
+    </div>
+
+    <div class="cases-gallery" id="casesGallery">
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/20/airport terminal map_019.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Which terminal at LAX contains Gates 122-159?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Terminal 8</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/217/old magazine ad_013.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">What is the price of the tailor-made costume advertised in the ad?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">12/6, carriage paid</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/164/handwritten letter_009.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">What is the name of the company mentioned at the top of the right-hand page?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Campbell Marson</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/121/e-commerce shipping label_002.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">What is the shipping service type indicated on the label?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Priority Mail</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/189/local area map_020.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">What is the name of the smog check station with a 4.7-star rating?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">First-Rate Smog Check</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/247/shopping receipt_008.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">What is the phone number listed on the receipt?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">813-854-3261</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/4/academic journal page_013.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">What is the primary purpose of summarizing scholarly journal articles according to the document?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">To report the main ideas and findings of the original article in a brief and …</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/140/event advertisement poster_019.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">What is the name of the event being advertised?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Kids Carnival</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/234/research paper abstract_007.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">What is the main purpose of the study described in the abstract?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">The main purpose of the study is to examine gay and bisexual men’s attitudes …</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="EN">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/英语/131/email inbox screen_017.jpg" alt="EN case" loading="lazy" />
+          <span class="case-lang-tag">🇬🇧 EN</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Who sent the email with the subject 'Welcome back!'?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">John Davis</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/51/海报广告啤酒_016.jpg" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">这家店的名称是什么？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">胡桃里（Hutaoli）</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/29/展览指南海报_019.jpg" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">艺术展的举办日期是哪一天？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">2019年3月23日（星期六）</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/41/日历应用程序视图_014.jpg" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">在2022年7月的日历视图中，哪个任务被安排在7月1日，并且其背景颜色为蓝色？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">手机浏览器登录报错</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/35/搜索结果页面_006.jpg" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">在网易云音乐的搜索结果中，当前选中的标签是什么？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">歌单</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/54/火车时间表_020.jpg" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">2号线往徐泾东方向，南京东路站的首班车和末班车时间分别是多少？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">05:34 / 23:27</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/86/飞行时间表板_018.jpg" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">从十堰出发的航班DZ6244的到达时间是多少？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">14:40</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/1/61127b95027847e1abdf703b2a67634d.png" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">该营业周报覆盖的具体日期范围是什么？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">2019-12-2至2019-12-8</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/27/小票2.webp" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">这张收据的餐厅名称是什么？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">金色湖水餐厅</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/19/地铁地图_006.jpg" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">南京地铁1号线的终点站是哪一站？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">中国药科大学</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ZH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/中文/15/发票纸_012.jpg" alt="ZH case" loading="lazy" />
+          <span class="case-lang-tag">🇨🇳 ZH</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">这张发票的开票日期是什么？</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">2017年12月01日</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/106/Keterangan video_013.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Apa nama lengkap entitas yang terdaftar berdasarkan sertifikasi ini?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">YAY.ROUDLOH ALQUR'AN</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/70/halaman buletin_013.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Berapa nomor edisi dan tahun penerbitan yang ditunjukkan pada gambar?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Edisi 09, tahun I 1434 H 2013</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/170/Paket Kedokteran_005.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Berapa biaya paket gizi di Primaya  Hospital Bekasi Barat?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Rp275.000</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/126/Label Nutrisi Makanan_001.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Berapa ukuran porsi produk makaroni dan keju yang tertera pada label nutrisi?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">1 cup (228g)</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/40/Daftar Harga Salon Kecantikan_010.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Jam berapa ESALON CIKAMPAK buka?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">09.00-18.00 WIB</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/9/Agenda Konferensi_011.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Apa alamat lengkap tempat berlangsungnya E-Commerce Conference?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">First Washington Sq, San Jose, CA 95192, USA</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/218/surat tulisan tangan_006.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Siapa nama lengkap orang yang menandatangani pernyataan tersebut?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Sartje Tetengean</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/35/Cetak kwitansi elektronik_017.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Berapa dimensi Kwitansi Villa/Penginapan dalam sentimeter?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Ukuran 21 cm x 16 cm</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/123/Label botol deterjen_020.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Apa merek detergen cair yang ditunjukkan pada gambar?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Zie</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="ID">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/印尼语/155/menu kafe_020.jpg" alt="ID case" loading="lazy" />
+          <span class="case-lang-tag">🇮🇩 ID</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Topping apa saja yang tersedia untuk pancake ice cream?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Cokelat, strawberry, bluesberry, keju</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/30/Calendário da classe de academia_002.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Qual o horário de funcionamento deste serviço durante a semana?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Das 06:00 às 21:00</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/2/A palestra desliza o texto_009.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Qual é a pergunta feita no canto superior esquerdo da imagem?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Como é que este artigo consegue ser simultaneamente interessante e inspirador?</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/53/Créditos de abertura do filme_009.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Quais são os métodos de autorização para crédito especial?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Projeto de Lei</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/118/Mapa de trilhas com rótulos_010.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Qual é a altitude do cume do Pic de l'Àliga em metros?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">2.428 metros</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/161/Papel da fatura_011.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Qual é o nome da empresa contratada para os serviços de saneamento mencionada na fatura?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">CONCESSIONÁRIA DE SANEAMENTO DO AMAPA SPE. SA</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/172/Rótulo de nutrição alimentar_008.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">De acordo com as normas brasileiras de rotulagem de alimentos para animais, quais informações sobre o fabricante deve…</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Nome da empresa, endereço completo, CNPJ (número de identificação fiscal bras…</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/42/Cartaz de instruções de segurança_017.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Se um vazamento for detectado durante testes de rotina antes do início dos trabalhos, quais medidas devem ser tomadas?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">se houver vazamento não inicie o trabalho antes do conserto.</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/125/Mapa do guia de restaurantes_017.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Quais são os nomes dos restaurantes mencionados no guia?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Zé Varunca</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/86/Legendas de videoclipes_002.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Qual é o título de uma música que contém a frase "fogo e gasolina"?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Fogo e gasolina</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="PT">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/葡萄牙语/84/legendas de vídeo_017.jpg" alt="PT case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇹 PT</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Qual é a primeira linha da legenda em 00:00:04 no vídeo?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Olá a todos! Bem-vindos ao vlog desta semana.</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/254/skrin aplikasi tempahan tiket_019.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Berapakah jumlah yang dibayar untuk tiket bas?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">180,000 Rupiah Indonesia</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/155/lembaran kehadiran_010.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Apakah nama koperasi pelajar yang disebut dalam dokumen tersebut?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Koperasi Pelajar "Ilham Ramadan".</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/121/Keterangan video kuliah_001.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Apakah nama penuh murid yang dinyatakan dalam surat penerangan?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Siska Vidia Utami</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/89/Jadual Latihan_017.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Bilakah majlis perasmian dijadualkan pada hari pertama?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">07:45-08:15</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/14/agenda persidangan_016.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Bilakah majlis perasmian dijadualkan pada hari pertama persidangan?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">1:00 PM - 1:40 PM WIB</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/4/agenda persidangan_003.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Apakah nama penuh organisasi yang menganjurkan persidangan IKABIO-UNAND 2021?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">DEWAN PIMPINAN PUSAT
+IKATAN KELUARGA ALUMNI
+JURUSAN BIOLOGI, MIPA UNAND</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/127/Kredit akhir_001.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Berapakah kadar faedah untuk tawaran kredit yang diiklankan dalam gambar?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">1.25%</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/167/Menu restoran_013.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Apakah nama restoran atau pembekal makanan yang disenaraikan dalam menu?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Penyetan Lamongan “Mbak Yu Cahaya Dewi”</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/269/Tanda Pelancong_004.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Lokasi manakah yang disenaraikan dahulu pada papan tanda arah berwarna coklat itu?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Lorong Seni Seremban</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MS">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/马来语/206/Poster Jualan Kedai_009.jpg" alt="MS case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇾 MS</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Apakah tiga kata adjektif yang digunakan untuk menerangkan salad BUA Borcelle dalam gambar?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Enak-Sehat -Murah</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/246/trang tài liệu_014.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Thông tin nào được hiển thị ở đầu trang web để cho biết trạng thái của tài liệu?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Phần đầu trang web hiển thị "Tài liệu của bạn đã được tải xuống" để cho biết …</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/249/trang thông báo pháp lý_016.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Tên của công ty luật liên quan đến tài liệu này là gì?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Công ty Luật FDVN</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/159/Nhãn dinh dưỡng thực phẩm_005.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Hàm lượng năng lượng trong 100 ml sản phẩm này là bao nhiêu?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">70 kcal</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/267/Văn bản tờ rơi_003.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Tên của tổ chức thúc đẩy cơ hội học tập ở Nhật Bản và Hàn Quốc là gì?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ESA</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/123/Dấu hiệu sân bay_012.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Chuyến bay nào ban đầu dự kiến khởi hành lúc 05:50 nhưng hiện đã bị hủy?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Chuyến bay 206 của Vietjet</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/114/Dấu hiệu bệnh viện_015.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Ba triệu chứng chính của bệnh nhân đột quỵ được liệt kê trong hình ảnh là gì?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Miệng bị biến dạng, chân tay yếu, giọng nói bất thường</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/39/Bản đồ hướng dẫn công viên_015.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Chương trình thử việc được thiết kế cho vị trí nào?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Chuyên gia đào tạo</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/240/Trang đầu báo_017.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Tên cơ quan của Tổng Liên đoàn Lao động Việt Nam là gì?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Cơ quan của Tổng công đoàn Lao động Việt Nam được gọi là Tổng công đoàn Lao đ…</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/95/Biên lai siêu thị_009.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Tên đầy đủ và địa chỉ của cửa hàng phát hành biên lai là gì?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">An Phú Chung Chợ Lớn Đại Min, Quận An Khánh, Thành phố An Phú, Thành phố Hồ C…</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="VI">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/越南语/174/Phụ đề video âm nhạc_003.jpg" alt="VI case" loading="lazy" />
+          <span class="case-lang-tag">🇻🇳 VI</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Định nghĩa của 'LULLABY' trong hình ảnh là gì?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Bài hát ru</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/18/เนื้อเพลงคาราโอเกะบนหน้าจอ_009.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">บนแบนเนอร์สีน้ำเงินรอบไมโครโฟนมีข้อความอะไรเขียนอยู่?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">คาราโอเกะ เรามาร้องเพลงกัน</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/203/ฉลากผลิตภัณฑ์_003.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ชื่อผลิตภัณฑ์หลักที่แสดงบนฉลากคืออะไร?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">น้ำพริปลาย่าง</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/151/คำบรรยายการแปล_015.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">จากข้อความนี้ คำว่า symbiosis หมายถึงอะไร?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ความสัมพันธ์แบบพึ่งพาอาศัยกันหรือความสัมพันธ์แบบพึ่งพาอาศัยกัน หมายถึงความสัม…</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/124/กำหนดการเปลี่ยนพนักงาน_004.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ตามภาพอินโฟกราฟิก พนักงานสามารถเปลี่ยนนายจ้างได้ภายใต้สถานการณ์ 5 ประการใดบ้าง?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">นายจ้างเลิกจ้าง นายจ้างเสียชีวิต นายจ้างล้มละลาย  นายจ้างไม่ปฏิบัติตามสัญญาจ้…</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/251/ป้ายเตือน_020.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">วลีใดปรากฏซ้ำๆ ในกล่องสีแดง?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ห้ามเข้า</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/143/คณะกรรมการคำอธิบายพิพิธภัณฑ์_009.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ชื่อวารสารวิชาการที่ปรากฏบนหน้าปกคืออะไร?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">วารสารวิชาการมหาวิทยาลัยราชภัฏศรีสะเกษ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/101/กระดานข้อมูลสถานีรถไฟ_006.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ห้องจำหน่ายตั๋วอาคาร G ตั้งอยู่ที่ไหน?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ชั้น G ประตู 4</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/190/ฉลากโภชนาการอาหาร_018.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">การฝึกอบรมหลักสูตรนี้จัดขึ้นที่ไหน?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ห้องอบรม 01 ชั้น 5 อาคาร OSSC สำนักงานคณะกรรมการอาหารและยา</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/275/ป้ายท่องเที่ยว_002.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ในภาพมีคำขวัญของชุมชนต้นแบบว่าอย่างไร?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">เที่ยวชุมชน ยลวิถี</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="TH">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/泰语/280/ป้ายรถไฟใต้ดิน_005.jpg" alt="TH case" loading="lazy" />
+          <span class="case-lang-tag">🇹🇭 TH</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">รถไฟใต้ดินสายใดที่ถูกทำเครื่องหมายเป็นสีม่วงบนแผนที่?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">สถานีรถไฟฟ้าสายสีม่วง</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/53/53.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Saan matatagpuan ang lokasyon ng Fort Santiago?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Fort Santiago ay matatagpuan sa Intramuros, Maynila.</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/81/81.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Anong araw ang planong magkita muli nina Lito at Rudy?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Sa susunod na Martes</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/52/52.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Ano ang pangalan ng pagsusulit na ipinapakita sa larawan?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Buwanang Social Research Exam</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/114/114.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Ano ang layunin ng pamagat ng pahayagan na inilalarawan sa larawan?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Ito ang pinakatanyag na balita sa pahayagan, kadalasang matatagpuan sa tuktok…</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/50/50.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Batay sa teksto, ano ang pangunahing layunin ng paglalarawan ng produkto?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Ang pangunahing layunin ng isang paglalarawan ng produkto ay upang magbigay n…</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/125/125.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Ano ang tawag dito sa marine crustacean na matatagpuan sa Samboanga? Ano ang karaniwang tawag dito?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Ang marine crustacean na ito, na natuklasan sa Samboanga, ay kilala sa lokal …</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/22/22.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Ano ang kinakatawan ng markang 'a' sa hanay B?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Bawal mag-U-turn.</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/14/14.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Saan gaganapin ang pagpupulong?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">National University Nazareth School</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/101/101.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Ano ang sinabi ng tauhan sa komiks sa kaliwa tungkol sa balangkas ng kuwentong kanyang binabasa?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Ang karakter sa komiks sa kaliwa ay nagsasabing: 'I love your story; ito ay u…</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="FIL">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/菲律宾语/7/7.jpg" alt="FIL case" loading="lazy" />
+          <span class="case-lang-tag">🇵🇭 FIL</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">Ano ang petsa ng pagkakalathala ng pahayagan na ipinapakita sa larawan?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">Hunyo 1, 2016</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/3/_13-12-2018_300200399477734628.jpg" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ໃນ​ບັນ​ດາ​ປະ​ເທດ​ອາ​ຊຽນ, ປະ​ເທດ​ໃດ​ທີ່​ມີ​ອັດ​ຕາ​ສ່ວນ​ການ​ນໍາ​ໃຊ້​ຖ່ານ​ຫີນ​ສູງ​ສຸດ​ໃນ​ການ​ຜະ​ລິດ​ໄຟ​ຟ້າ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ອິນໂດເນເຊຍ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/63/ປ້າຍຈະລາຈອນ_0.jpg" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ໂລໂກ້ສີຟ້າທີ່ມີສາມຫຼ່ຽມສີຂາວ ແລະ ສັນຍາລັກການຍ່າງເປັນຕົວແທນແນວໃດ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ດ່ານຄົນຍ່າງ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/18/101208834_1784548631705292_159479471504621568_n.jpg" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ປະລິມານສຸດທິ ຂອງນົມຖົ່ວເຫຼືອງ Lactasoy ແຕ່ລະກ່ອງແມ່ນເທົ່າໃດ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">300 ມລ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/49/OIP.webp" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ທ່ານໝໍຄວນປະເມີນອັນໃດກ່ອນເພື່ອກຳນົດສະພາບສຸຂະພາບຂອງເດັກ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ປະເມີນອາການຂາດນໍ້າ (ມີຖ່າຍເປັນນໍ້າ?)</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/15/40614710_2310409185642914_2804082056185774080_n.jpg" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ວາລະສານທີ່ສະແດງຢູ່ໃນຮູບນັ້ນຊື່ຫຍັງ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ສິລະປະແລະວັດທະນະທໍາ (ศิลปวัฒนธรรม)</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/43/IMG_3622.jpeg" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ຊື່ເຕັມຂອງຜູ້ເຖີງແກ່ມໍຣະນະກັມ ທີ່ກ່າວໄວ້ໃນຂ່າວມໍຣະນະກັມນີ້ ແມ່ນຫຍັງ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ທ່ານ ພົມມະ ພິມມະສອນ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/72/截屏2025-11-01 15.24.05.png" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ລີກນີ້ໃຊ້ສາມຊື່ການແຂ່ງຂັນທີ່ແຕກຕ່າງກັນ. ພວກເຂົາແມ່ນຫຍັງ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ເປບຊີ ລາວລີກ 1</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/44/Lyrics Karaoke ໃນຫນ້າຈໍ_011.jpg" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ຊື່ເພງທີ່ສະແດງຢູ່ໃນຮູບແມ່ນຫຍັງ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ດາວ - Paradox</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/73/截屏2025-11-01 15.28.01.png" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ໃຜເປັນຄູຝຶກຊາວລາວຄົນທຳອິດທີ່ມີຄຸນວຸດທິທີ່ຈະສອນຫຼັກສູດການຢັ້ງຢືນການເປັນຄູຝຶກລະດັບ AFC ໃນສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນ…</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ວົງມີໄຊ ສຸບົວຄຳ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="LO">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/老挝语/22/471204631_982878960538918_8274280176152435465_n.jpg" alt="LO case" loading="lazy" />
+          <span class="case-lang-tag">🇱🇦 LO</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ຊື່ເຕັມຂອງອົງການທີ່ສະແດງຢູ່ໃນປ້າຍສີຟ້າທີ່ໃຫຍ່ທີ່ສຸດຢູ່ເທິງສຸດຂອງອາຄານແມ່ນຫຍັງ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ສະພາການຄ້າ ແລະ ອຸດສາຫະກຳ ແຂວງຈຳປາສັກ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/72/កាលវិភាគប្រចាំសប្តាហ៍_006.jpg" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">តើប្រព័ន្ធដែលបង្ហាញក្នុងរូបភាពមានឈ្មោះអ្វី?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ប្រព័ន្ធគ្រប់គ្រងបណ្ណាល័យ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/68/កញ្ចប់ថ្នាំ_004.jpg" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">តើ​អ្នក​ណា​និយាយ​ក្នុង​រូប​នេះ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">K.វីជេយ ដានីយ៉ែល</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/46/jh.jpg" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">តើចម្ងាយពីផ្លូវកប់ស្រូវក្នុងរាជធានីភ្នំពេញ ទៅកំពង់ផែទី១ ប៉ុន្មាន?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">3 គីឡូម៉ែត្រ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/36/files+news+26906+1467769769-600x440.jpg" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">តើ​អ្វី​ជា​ការ​ណែនាំ​សំខាន់​ដែល​សរសេរ​ជា​ពណ៌​ស​លើ​សញ្ញា​រង្វង់​ពណ៌ខៀវ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">បន្ថយល្បឿន</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/58/Road-traffic43.jpg" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">តើ​មាន​លេខ​កូដ​អ្វី​ខ្លះ​ដែល​ប្រើ​ដើម្បី​ប្រាប់​អ្នក​ប្រើ​ផ្លូវ​អំពី​ទីតាំង​ព្រលាន​យន្តហោះ?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">PW03-G4-17</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/77/របាយការណ៍វឌ្ឍនភាពពេញអង្គលើកទី១ ឆ្នាំ២០២២ (5).jpg" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">យោងតាមការពិពណ៌នាអត្ថបទ តើភាគរយនៃការឆ្លងមេរោគអេដស៍ថ្មីនៅឆ្នាំ ២០២០ កើតឡើងរវាងប្រជាជនសំខាន់ៗ និងដៃគូរបស់ពួកគេប៉ុន្មានភា…</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">76%</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/93/截屏2025-10-31 15.48.57.png" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">តើគោលដៅមួយណាត្រូវបានតំណាងដោយលេខ 1 ហើយមានឃ្លា 'គ្មានភាពក្រីក្រ'?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ពុំមានភាពក្រីក្រ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/24/679303495fa60.png" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">តើ​ក្រសួង​រដ្ឋាភិបាល​មួយ​ណា​បាន​ចេញ​សេចក្តី​ប្រកាស​ព័ត៌មាន​ទាក់ទង​នឹង​វិធានការ​សុខភាព និង​សុវត្ថិភាព​ក្នុង​ឱកាស​ចូល​ឆ…</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ក្រសួងសុខាភិបាលនៃព្រះរាជាណាចក្រកម្ពុជា។</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/79/សញ្ញាព្រមាន_011.jpg" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ផ្អែកលើរូបភាព តើមានមនុស្សប៉ុន្មាននាក់ក្នុងរដ្ឋ Washington ដែលរងផលប៉ះពាល់ដោយព្យុះស៊ីក្លូន?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">មនុស្សចាង១៧ម៉ឺននាក់</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="KM">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/高棉语/32/cama-mf-2.jpeg" alt="KM case" loading="lazy" />
+          <span class="case-lang-tag">🇰🇭 KM</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">តើ​គ្រឹះស្ថាន​មីក្រូហិរញ្ញវត្ថុ​ដែល​ផ្សព្វផ្សាយ​ក្នុង​រូបភាព​មានឈ្មោះ​អ្វី?</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ខេមាមីក្រូហិរញ្ញវត្ថុ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/41/ဒစ်ဂျစ်တယ်မြေပုံမျက်နှာပြင်_006.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📊 Document</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ညာဘက်ရှိ အမျိုးသားဝတ်ထားသော လိမ္မော်ရောင်လက်ပတ်တွင် မည်သည့်စာလုံးကို မြင်နိုင်သနည်း။</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ဂ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/50/ပြတိုက်ဖော်ပြချက်ဘုတ်အဖွဲ့_018.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🛒 Daily Product</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ပုံမှာပါတဲ့ သတင်းတွေကို ထုတ်ဝေတဲ့ အဖွဲ့အစည်း နာမည်က ဘယ်လိုလဲ။</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ပြည်နယ်စီမံကိန်းနှင့် စီမံခန့်ခွဲရေးကော်မရှင် သတင်းထုတ်ပြန်ရေးအဖွဲ့</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/78/သုတေသနစာတမ်းစိတ်တဇ_013.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏙️ Public Space</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">စာသား၏ ပထမစာကြောင်းတွင် ဖော်ပြထားသော အဓိကအကြောင်းအရာကား အဘယ်နည်း။</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ဘဝမှာမှာကောင်းတာတွေကိုပဲ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/70/ဘရိုရှာစာမျက်နှာ_010.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📰 News</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ဒီရုပ်ပြစာအုပ်က မြန်မာကျပ်ငွေ ဘယ်လောက်လဲ။</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">၄၅၀ကျပ်</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/17/ခရက်ဒစ်အဆုံးသတ်_018.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🖥️ Digital Display</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ပုံ၏ထိပ်ရှိ လိမ္မော်ရောင်ခလုတ်များတွင် မည်သည့်အကြောင်းအရာနှစ်ခုကို ပြထားသနည်း။</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">အစားအသောက်မက်သောနဲ့ ရာသီခွင်များ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/86/အစားအစာအစီအစဉ်ဇယား_005.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-recognize">Recognize</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">📚 Academic</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">အိတ်၏ရှေ့တွင်ဖော်ပြထားသော ဓာတ်မြေသြဇာထုတ်ကုန်၏အမည်မှာ အဘယ်နည်း။</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">A1ပဒေသာ အာဟာရစုမြေသြဇာ</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/35/စာအုပ်စာရင်းစာသား_010.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-compute">Compute</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🧾 Receipt</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ပုံမှာပြထားတဲ့ စာအုပ်ဈေးဘယ်လောက်လဲ</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">၆၅၀၀ ks</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/52/ပုံနှိပ်ညွှန်ကြားချက်လက်စွဲစာအုပ်_004.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-compare">Compare</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🏫 Work & Study</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">စာရင်းပါကုမ္ပဏီတစ်ခု၏ ငွေကြေးလဲလှယ်ခွင့်လိုင်စင်ကို ရုပ်သိမ်းခြင်းအတွက် ထိရောက်သည့်ရက်စွဲသည် အဘယ်နည်း။</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">မတ် ၁၄၊ ၂၀၂၃</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/64/ဘဏ် financial ာရေးအကျဉ်းချုပ်ဇယား_009.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-logic">Logic</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🍽️ Consumer</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">ပုံ၏ဘယ်ဘက်အပေါ်ထောင့်တွင်ပြသထားသည့် TV အစီအစဉ်၏အမည်ကား အဘယ်နည်း။</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">ဗီယက်နမ် ရုပ်မြင်သံကြား</span></div>
+        </div>
+      </div>
+      <div class="case-item" data-lang="MY">
+        <div class="case-img-wrap">
+          <img src="static/images/cases/缅甸语/85/အစားအစာအစီအစဉ်ဇယား_004.jpg" alt="MY case" loading="lazy" />
+          <span class="case-lang-tag">🇲🇲 MY</span>
+          <span class="case-skill-tag skill-spatial">Spatial</span>
+        </div>
+        <div class="case-meta">
+          <div class="case-domain">🗺️ Signage</div>
+          <div class="case-qa"><span class="qa-label">Q</span><span class="qa-text">M-PRO 25%EC တွင် တက်ကြွသောပါဝင်ပစ္စည်းကား အဘယ်နည်း။ ဤပါဝင်ပစ္စည်းသည် ကုန်ပစ္စည်း၏ ရာခိုင်နှုန်းမည်မျှပါဝင်သနည်း။</span></div>
+          <div class="case-qa"><span class="qa-label qa-label--a">A</span><span class="qa-text qa-ans">M-PRO 25%EC တွင် ပါဝင်ပစ္စည်းမှာ ထုတ်ကုန်၏ 25% အတွက် propiconazole ဖြစ်သည်။</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-legend">
+      <span class="skill-legend-label">Reasoning type:</span>
+      <span class="case-skill-tag skill-recognize">Recognize</span>
+      <span class="case-skill-tag skill-compute">Compute</span>
+      <span class="case-skill-tag skill-compare">Compare</span>
+      <span class="case-skill-tag skill-logic">Logic</span>
+      <span class="case-skill-tag skill-spatial">Spatial</span>
+    </div>
+  </div>
+</section>
+
+<!-- Annotation Pipeline -->
+<section id="pipeline">
+  <div class="container">
+    <h2 class="section-title">Annotation Pipeline</h2>
+    <p class="section-sub">Hybrid automated + native-speaker verification pipeline for both tasks</p>
+    <img src="static/images/main.png" alt="Annotation pipeline overview" class="pipeline-img" />
+    <p class="pipeline-caption">
+      <strong>(a)</strong> Document Parsing: web scraping → layout detection → rule-based scoring → MLLM region correction → human verification. &nbsp;
+      <strong>(b)</strong> TEC-VQA: scene collection → re-rendering into target languages → MLLM QA generation → cross-lingual consistency check → native-speaker review.
+    </p>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section id="bibtex">
+  <div class="container">
+    <h2 class="section-title">BibTeX</h2>
+    <p class="section-sub">If you use SEA-Vision in your research, please cite:</p>
+    <div class="bibtex-wrap">
+      <button class="copy-btn" id="copyBibtex">Copy</button>
+      <pre class="bibtex-box" id="bibtexContent">@inproceedings{yue2026seavision,
+  title     = {SEA-Vision: A Multilingual Benchmark for Comprehensive
+               Document and Scene Text Understanding in Southeast Asia},
+  author    = {Yue, Pengfei and Zhao, Xingran and Chen, Juntao and
+               Hou, Peng and Longchao, Wang and Lin, Jianghang and
+               Zhang, Shengchuan and Zeng, Anxiang and Cao, Liujuan},
+  booktitle = {Proceedings of the IEEE/CVF Conference on
+               Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>SEA-Vision · CVPR 2026 · Data on <a href="https://huggingface.co/datasets/xingranzhao/SEA-Vision" target="_blank">Hugging Face</a> · Code on <a href="https://github.com/Shopee-MUG/SEA-Vision" target="_blank">GitHub</a></p>
+</footer>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>
